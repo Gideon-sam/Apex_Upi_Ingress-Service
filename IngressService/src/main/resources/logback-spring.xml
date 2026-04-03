@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Console output with structured JSON logging -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <customFields>{"service":"apex-upi-ingress"}</customFields>
+            <fieldNames>
+                <timestamp>timestamp</timestamp>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+            </fieldNames>
+            <includeMdcKeyName>correlationId</includeMdcKeyName>
+            <includeMdcKeyName>txnId</includeMdcKeyName>
+        </encoder>
+    </appender>
+
+    <!-- Colored human-readable console for development/demo -->
+    <appender name="CONSOLE_PRETTY" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %highlight(%level) [%X{correlationId:-NO_CID}] %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Application loggers -->
+    <logger name="com.apexupi.ingress" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE_PRETTY" />
+    </logger>
+
+    <!-- Suppress noisy frameworks -->
+    <logger name="org.apache.kafka" level="WARN" />
+    <logger name="org.springframework.kafka" level="WARN" />
+    <logger name="org.hibernate" level="WARN" />
+    <logger name="io.lettuce" level="WARN" />
+    <logger name="org.springframework.data.redis" level="WARN" />
+
+    <root level="WARN">
+        <appender-ref ref="CONSOLE_PRETTY" />
+    </root>
+</configuration>
